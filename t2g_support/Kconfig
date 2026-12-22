@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+
+if NETWORKING && DT_HAS_INFINEON_CAT1C_GEM_ENABLED
+
+configdefault NET_L2_ETHERNET
+	default y
+
+configdefault ETH_DRIVER
+	default y
+
+configdefault MDIO
+	default y
+
+endif # NETWORKING && DT_HAS_INFINEON_CAT1C_GEM_ENABLED
+
+if ETH_DRIVER
+
+rsource "drivers/cdns_macb/Kconfig"
+
+endif # ETH_DRIVER
+
+if MDIO
+
+rsource "drivers/cdns_macb/Kconfig.mdio"
+
+endif # MDIO
+
+config T2G_BUILD_TIME_CLOCK
+	bool "Set the system clock to the build time at boot"
+	depends on !CPU_CORTEX_M0PLUS
+	default y if WOLFSSL
+	help
+	  The board has no battery-backed clock, so certificate validity checks
+	  fail until the clock is set. The time is taken when CMake configures
+	  the build; use a pristine build to refresh it.

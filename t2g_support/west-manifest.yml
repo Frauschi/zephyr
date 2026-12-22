@@ -1,0 +1,46 @@
+manifest:
+  remotes:
+    - name: zephyr
+      url-base: https://github.com/zephyrproject-rtos
+    - name: github_frauschi
+      url-base: https://github.com/Frauschi
+    - name: github_yosuke
+      url-base: https://github.com/yosuke-wolfssl
+    - name: github_nxp
+      url-base: https://github.com/NXP
+  projects:
+    - name: zephyr
+      remote: github_frauschi
+      repo-path: zephyr
+      revision: v4.5-branch-wolfssl
+      #revision: v4.4-branch-wolfssl
+      #revision: main
+      import:
+        name-allowlist:
+          - picolibc
+          - cmsis_6
+          - hal_stm32
+          - mbedtls
+          - tf-psa-crypto
+          - cmsis
+          - hal_nxp
+          - hal_infineon
+    - name: wolfssl
+      path: modules/crypto/wolfssl
+      revision: master
+      #revision: zephyr_4_4_fixes
+      remote: github_frauschi
+    - name: wolfPSA
+      path: modules/crypto/wolfPSA
+      #revision: zephyr-psa-provider
+      revision: master
+      remote: github_frauschi
+    - name: els_pkc
+      #revision: mcux_main
+      revision: Zephyr_v4.4
+      path: modules/crypto/els_pkc
+      remote: github_nxp
+    - name: wolfCert
+      revision: main
+      remote: github_frauschi
+      path: modules/crypto/wolfCert

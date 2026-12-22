@@ -1,0 +1,5 @@
+name: t2g-net
+boards:
+  /kit_t2g_b_h_lite/cyt4bf8cds/m7_./:
+    append:
+      EXTRA_DTC_OVERLAY_FILE: t2g-net.overlay

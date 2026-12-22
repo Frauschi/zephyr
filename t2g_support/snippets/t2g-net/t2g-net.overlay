@@ -1,0 +1,114 @@
+/ {
+	chosen {
+		zephyr,entropy = &trng;
+	};
+
+	/* 50 MHz reference clock on the REF_CLK pin of the Ethernet MAC */
+	eth0_refclk: eth0-refclk {
+		compatible = "fixed-clock";
+		clock-frequency = <50000000>;
+		#clock-cells = <0>;
+	};
+
+	soc {
+		crypto@40100000 {
+			compatible = "infineon,mxcrypto";
+			reg = <0x40100000 0x10000>;
+
+			trng: trng {
+				compatible = "infineon,mxcrypto-trng";
+				status = "okay";
+			};
+		};
+
+		eth0: ethernet@40481000 {
+			compatible = "infineon,cat1c-gem", "cdns,gem";
+			reg = <0x40481000 0x800>, <0x40480000 0x8>;
+			reg-names = "mac", "ctl";
+			interrupt-parent = <&intmux_ch1>;
+			interrupts = <556 0>;
+			clocks = <&clk_peri>, <&eth0_refclk>;
+			clock-names = "pclk", "ref_clk";
+			pinctrl-0 = <&p3_0_eth0_mdio &p3_1_eth0_mdc &p18_0_eth0_ref_clk
+				     &p18_1_eth0_tx_ctl &p18_4_eth0_txd0 &p18_5_eth0_txd1
+				     &p19_0_eth0_rxd0 &p19_1_eth0_rxd1 &p21_5_eth0_rx_ctl
+				     &p2_2_eth0_rx_er>;
+			pinctrl-names = "default";
+			phy-handle = <&eth0_phy>;
+			phy-connection-type = "rmii";
+			local-mac-address = [02 00 00 54 32 47];
+			status = "okay";
+
+			mdio {
+				compatible = "cdns,macb-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				status = "okay";
+
+				eth0_phy: phy@0 {
+					compatible = "ti,dp83825";
+					reg = <0>;
+					ti,interface-type = "rmii-25MHz";
+					status = "okay";
+				};
+			};
+		};
+	};
+};
+
+clk_peri: &clk_peri0 {
+	#clock-cells = <0>;
+};
+
+&pinctrl {
+	p3_0_eth0_mdio: p3_0_eth0_mdio {
+		pinmux = <DT_CAT1_PINMUX(3, 0, HSIOM_SEL_ACT_12)>;
+		drive-push-pull;
+		input-enable;
+	};
+
+	p3_1_eth0_mdc: p3_1_eth0_mdc {
+		pinmux = <DT_CAT1_PINMUX(3, 1, HSIOM_SEL_ACT_12)>;
+		drive-push-pull;
+	};
+
+	p18_0_eth0_ref_clk: p18_0_eth0_ref_clk {
+		pinmux = <DT_CAT1_PINMUX(18, 0, HSIOM_SEL_ACT_12)>;
+		input-enable;
+	};
+
+	p18_1_eth0_tx_ctl: p18_1_eth0_tx_ctl {
+		pinmux = <DT_CAT1_PINMUX(18, 1, HSIOM_SEL_ACT_12)>;
+		drive-push-pull;
+	};
+
+	p18_4_eth0_txd0: p18_4_eth0_txd0 {
+		pinmux = <DT_CAT1_PINMUX(18, 4, HSIOM_SEL_ACT_12)>;
+		drive-push-pull;
+	};
+
+	p18_5_eth0_txd1: p18_5_eth0_txd1 {
+		pinmux = <DT_CAT1_PINMUX(18, 5, HSIOM_SEL_ACT_12)>;
+		drive-push-pull;
+	};
+
+	p19_0_eth0_rxd0: p19_0_eth0_rxd0 {
+		pinmux = <DT_CAT1_PINMUX(19, 0, HSIOM_SEL_ACT_12)>;
+		input-enable;
+	};
+
+	p19_1_eth0_rxd1: p19_1_eth0_rxd1 {
+		pinmux = <DT_CAT1_PINMUX(19, 1, HSIOM_SEL_ACT_12)>;
+		input-enable;
+	};
+
+	p21_5_eth0_rx_ctl: p21_5_eth0_rx_ctl {
+		pinmux = <DT_CAT1_PINMUX(21, 5, HSIOM_SEL_ACT_12)>;
+		input-enable;
+	};
+
+	p2_2_eth0_rx_er: p2_2_eth0_rx_er {
+		pinmux = <DT_CAT1_PINMUX(2, 2, HSIOM_SEL_ACT_12)>;
+		input-enable;
+	};
+};

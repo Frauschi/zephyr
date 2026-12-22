@@ -1,0 +1,5 @@
+name: t2g-start-m7
+boards:
+  /kit_t2g_b_h_lite/cyt4bf8cds/m0p/:
+    append:
+      EXTRA_CONF_FILE: t2g-start-m7.conf

@@ -1,0 +1,7 @@
+name: t2g_support
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .
+    snippet_root: .
