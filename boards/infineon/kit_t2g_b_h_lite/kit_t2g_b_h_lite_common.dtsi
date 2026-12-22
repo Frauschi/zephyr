@@ -59,12 +59,12 @@
 
 		sram_m0plus: memory@28000800 {
 			compatible = "mmio-sram";
-			reg = <0x28000800 DT_SIZE_K(14)>;
+			reg = <0x28000800 DT_SIZE_K(62)>;
 		};
 
-		sram_m7_0: memory@28004000 {
+		sram_m7_0: memory@28010000 {
 			compatible = "mmio-sram";
-			reg = <0x28004000 DT_SIZE_K(816)>;
+			reg = <0x28010000 DT_SIZE_K(768)>;
 		};
 
 		sram_m7_1: memory@280d0000 {
